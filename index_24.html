@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HDHub4u - Download Latest Bollywood, Hollywood, South Hindi Dubbed & 4K Movies</title>
+  <style>
+    :root {
+      --bg-main: #0b0d12;
+      --bg-header: #11151f;
+      --bg-card: #151a26;
+      --bg-card-hover: #1c2333;
+      --bg-modal: #131824;
+      --border-color: #252e42;
+      --accent-gold: #f59e0b;
+      --accent-gold-hover: #d97706;
+      --accent-red: #ef4444;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Top Alert Strip */
+    .top-alert {
+      background: linear-gradient(90deg, #b91c1c, #d97706, #b91c1c);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .top-alert span {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin: 0 4px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent-gold), #ea580c);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #000;
+      font-size: 18px;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+
+    .brand-text {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .brand-text span {
+      background: var(--accent-gold);
+      color: #000;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-left: 2px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 480px;
+      min-width: 240px;
+      display: flex;
+      background: #0b0d12;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent-gold);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      padding: 9px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box button {
+      background: var(--accent-gold);
+      color: #000;
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-box button:hover {
+      background: var(--accent-gold-hover);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-pill {
+      background: #1f2738;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .btn-telegram {
+      background: #0088cc;
+      border-color: #0088cc;
+      color: #fff;
+    }
+
+    .btn-telegram:hover {
+      background: #0077b3;
+      color: #fff;
+    }
+
+    /* Category Nav Bar */
+    .cat-bar {
+      background: #0f131c;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .cat-btn {
+      background: #171d2b;
+      color: #d1d5db;
+      border: 1px solid #263045;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .cat-btn:hover {
+      background: #222b3f;
+      color: #fff;
+    }
+
+    .cat-btn.active {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hot Releases Strip */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    .trending-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .mini-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      aspect-ratio: 2 / 3;
+      background: var(--bg-card);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+    }
+
+    .mini-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .mini-title {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+      padding: 20px 6px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-select {
+      background: #0b0d12;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .result-count {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Main Movie Grid */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .movie-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-gold);
+      background: var(--bg-card-hover);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background: #090b10;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .movie-card:hover .poster-wrap img {
+      transform: scale(1.04);
+    }
+
+    .badge-top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(16, 185, 129, 0.92);
+      color: #000;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    .badge-imdb {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .badge-quality-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.94));
+      padding: 18px 8px 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .q-tag {
+      background: #1f2937;
+      color: #f9fafb;
+      border: 1px solid #374151;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .q-tag.uhd {
+      background: #7c3aed;
+      border-color: #8b5cf6;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 11px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f3f4f6;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .movie-card:hover .card-title {
+      color: var(--accent-gold);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      border-top: 1px solid #222b3d;
+      padding-top: 7px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .page-btn.active,
+    .page-btn:hover {
+      background: var(--accent-gold);
+      color: #000;
+      border-color: var(--accent-gold);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-modal);
+      border: 1px solid #2e3952;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg-modal);
+      z-index: 10;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    .close-btn {
+      background: #232b3e;
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: var(--accent-red);
+    }
+
+    .modal-content {
+      padding: 18px;
+    }
+
+    .detail-top {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .detail-poster {
+      width: 190px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .detail-info {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .detail-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .spec-list {
+      list-style: none;
+      font-size: 13.5px;
+      display: grid;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .spec-list li strong {
+      color: var(--accent-gold);
+      display: inline-block;
+      min-width: 115px;
+    }
+
+    .storyline {
+      background: #0d111a;
+      border-left: 3px solid var(--accent-gold);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #d1d5db;
+      margin-bottom: 18px;
+    }
+
+    /* Download Links Box */
+    .dl-section-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      background: #1b2234;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      border: 1px dashed var(--accent-gold);
+    }
+
+    .dl-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dl-row {
+      background: #0d111a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dl-label {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .dl-size {
+      color: var(--accent-green);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .dl-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dl {
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-dl:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-hubcloud { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .btn-gdrive { background: linear-gradient(135deg, #059669, #047857); }
+    .btn-watch { background: linear-gradient(135deg, #d97706, #b45309); }
+
+    /* Server Countdown Box */
+    .timer-box {
+      margin-top: 14px;
+      background: #111827;
+      border: 1px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .timer-box.active {
+      display: block;
+    }
+
+    /* Forms in Request / Admin Modal */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #e5e7eb;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0b0d12;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-submit {
+      background: var(--accent-gold);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-header);
+      border-top: 1px solid var(--border-color);
+      margin-top: 36px;
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .trending-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .detail-poster {
+        width: 140px;
+        margin: 0 auto;
+      }
+      .card-title {
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-alert">
+    ⚡ Official Domain Alert: Bookmark <span>HDHub4u</span> • Fast Direct G-Drive &amp; HubCloud Links • Dual Audio [Hindi-English] &amp; 4K UHD Added Daily!
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="resetFilters()">
+        <div class="brand-icon">HD</div>
+        <div class="brand-text">HDHub<span>4u</span></div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Avengers, Pushpa, Bollywood, 4K..." oninput="applyFilters()" />
+        <button onclick="applyFilters()">Search</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-pill" onclick="openModal('requestModal')">📩 Request Movie</button>
+        <button class="btn-pill btn-telegram" onclick="alert('Join our Telegram Channel @HDHub4u_Updates for instant movie alerts!')">✈️ Telegram</button>
+      </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <nav class="cat-bar">
+      <div class="cat-inner" id="categoryBar">
+        <button class="cat-btn active" data-cat="All" onclick="selectCategory('All', this)">🏠 All Movies</button>
+        <button class="cat-btn" data-cat="Marvel" onclick="selectCategory('Marvel', this)">🦸 Avengers / Marvel</button>
+        <button class="cat-btn" data-cat="South" onclick="selectCategory('South', this)">🔥 South Hindi Dubbed</button>
+        <button class="cat-btn" data-cat="Bollywood" onclick="selectCategory('Bollywood', this)">🎬 Bollywood</button>
+        <button class="cat-btn" data-cat="Hollywood" onclick="selectCategory('Hollywood', this)">🌎 Hollywood</button>
+        <button class="cat-btn" data-cat="Web Series" onclick="selectCategory('Web Series', this)">📺 Web Series</button>
+        <button class="cat-btn" data-cat="4K" onclick="selectCategory('4K', this)">💎 4K Ultra HD</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Hot / Trending Strip -->
+    <div class="section-head">
+      <div class="section-title">🔥 Hot &amp; Trending Releases</div>
+    </div>
+    <div class="trending-strip" id="trendingStrip"></div>
+
+    <!-- Filter & Sort Controls -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <select id="qualityFilter" class="filter-select" onchange="applyFilters()">
+          <option value="All">All Qualities</option>
+          <option value="4K">2160p 4K UHD</option>
+          <option value="1080p">1080p Full HD</option>
+          <option value="720p">720p HD</option>
+          <option value="480p">480p SD</option>
+        </select>
+
+        <select id="langFilter" class="filter-select" onchange="applyFilters()">
+          <option value="All">All Languages</option>
+          <option value="Dual Audio">Dual Audio [Hindi-Eng]</option>
+          <option value="Hindi Dubbed">Hindi Dubbed</option>
+          <option value="Hindi">Original Hindi</option>
+        </select>
+
+        <select id="sortFilter" class="filter-select" onchange="applyFilters()">
+          <option value="latest">Sort: Latest Added</option>
+          <option value="rating">Sort: Highest IMDb</option>
+          <option value="year">Sort: Release Year</option>
+        </select>
+      </div>
+
+      <div class="result-count" id="resultCount">Showing 12 Movies</div>
+    </div>
+
+    <!-- Movie Grid -->
+    <div class="section-head">
+      <div class="section-title" id="gridHeading">Latest Uploaded Movies &amp; Web Series</div>
+    </div>
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <!-- Pagination -->
+    <div class="pagination" id="paginationBar"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a onclick="resetFilters()">Home</a>
+      <a onclick="openModal('requestModal')">Request a Movie</a>
+      <a onclick="openModal('adminModal')">+ Add New Movie (Admin)</a>
+      <a onclick="alert('DMCA & Disclaimer: This is a customizable movie catalog template. Replace sample download links with your authorized file URLs.')">DMCA / Disclaimer</a>
+    </div>
+    <p>© 2026 HDHub4u Portal Template • Built for Fast Mobile &amp; Desktop Browsing</p>
+  </footer>
+
+  <!-- Movie Details & Download Modal -->
+  <div class="modal-backdrop" id="movieModal" onclick="backdropClose(event, 'movieModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="mHeaderTitle">Movie Details &amp; Download Links</h3>
+        <button class="close-btn" onclick="closeModal('movieModal')">×</button>
+      </div>
+      <div class="modal-content" id="movieModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Request Movie Modal -->
+  <div class="modal-backdrop" id="requestModal" onclick="backdropClose(event, 'requestModal')">
+    <div class="modal-box" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>📩 Request Any Movie / Web Series</h3>
+        <button class="close-btn" onclick="closeModal('requestModal')">×</button>
+      </div>
+      <div class="modal-content">
+        <form onsubmit="submitRequest(event)">
+          <div class="form-group">
+            <label>Movie / Series Name *</label>
+            <input type="text" id="reqName" class="form-control" placeholder="e.g. Avengers: Doomsday (2026)" required />
+          </div>
+          <div class="form-group">
+            <label>Preferred Language &amp; Quality</label>
+            <input type="text" id="reqLang" class="form-control" placeholder="e.g. Hindi Dubbed 1080p WEB-DL" />
+          </div>
+          <button type="submit" class="btn-submit">Submit Movie Request</button>
+        </form>
+        <div id="reqHistory" style="margin-top: 14px; font-size: 12.5px; color: var(--text-secondary);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Movie / Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event, 'adminModal')">
+    <div class="modal-box" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3>➕ Add New Movie to Catalog</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+      </div>
+      <div class="modal-content">
+        <form onsubmit="addNewMovie(event)">
+          <div class="form-group">
+            <label>Movie Short Title *</label>
+            <input type="text" id="admShortTitle" class="form-control" placeholder="e.g. Salaar: Part 1" required />
+          </div>
+          <div class="form-group">
+            <label>Full HDHub4u Listing Title *</label>
+            <input type="text" id="admFullTitle" class="form-control" placeholder="e.g. Salaar (2023) Hindi Dubbed BluRay 480p | 720p | 1080p" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="admCat" class="form-control">
+              <option value="Marvel">Marvel / Avengers</option>
+              <option value="South">South Hindi Dubbed</option>
+              <option value="Bollywood">Bollywood</option>
+              <option value="Hollywood">Hollywood</option>
+              <option value="Web Series">Web Series</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Language Badge</label>
+            <select id="admLang" class="form-control">
+              <option value="Dual Audio">Dual Audio [Hindi-Eng]</option>
+              <option value="Hindi Dubbed">Hindi Dubbed</option>
+              <option value="Hindi">Original Hindi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Poster Image URL (Leave blank for auto-generated HD poster)</label>
+            <input type="url" id="admPoster" class="form-control" placeholder="https://example.com/poster.jpg" />
+          </div>
+          <div class="form-group">
+            <label>1080p Download Link URL</label>
+            <input type="url" id="admLink1080" class="form-control" placeholder="https://your-drive-or-host-link.com/movie-1080p.mkv" />
+          </div>
+          <button type="submit" class="btn-submit">Publish Movie Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generates crisp offline theatrical SVG posters so zero images ever break
+    function makePoster(title, subtitle, c1, c2, badge) {
+      const safeTitle = title.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const safeSub = subtitle.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="55%" stop-color="#0d111a"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="${c2}" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="600" fill="url(#bg)"/>
+          <rect width="400" height="600" fill="url(#glow)"/>
+          <circle cx="200" cy="215" r="115" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <circle cx="200" cy="215" r="85" fill="none" stroke="${c2}" stroke-opacity="0.45" stroke-width="3"/>
+          <text x="200" y="225" text-anchor="middle" fill="rgba(255,255,255,0.16)" font-family="Arial Black, sans-serif" font-size="64" font-weight="900">HD4U</text>
+          <rect x="24" y="425" width="352" height="145" rx="12" fill="rgba(0,0,0,0.68)" stroke="rgba(255,255,255,0.14)"/>
+          <text x="200" y="468" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="900">${safeTitle}</text>
+          <text x="200" y="502" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">${safeSub}</text>
+          <text x="200" y="538" text-anchor="middle" fill="#9ca3af" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">${badge}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Movie Database (Easily edit or add your real links here)
+    let MOVIES = [
+      {
+        id: 1,
+        shortTitle: "Avengers: Endgame",
+        fullTitle: "Avengers: Endgame (2019) Dual Audio [Hindi-English] IMAX BluRay 480p [480MB] | 720p [1.4GB] | 1080p [3.1GB] | 4K [9.2GB]",
+        category: "Marvel",
+        language: "Dual Audio",
+        year: 2019,
+        rating: "8.4",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Robert Downey Jr., Chris Evans, Scarlett Johansson, Mark Ruffalo",
+        story: "After the devastating events of Infinity War, the remaining Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
+        poster: makePoster("AVENGERS: ENDGAME", "DUAL AUDIO [HINDI - ENG]", "#311042", "#dc2626", "IMAX 2160p 4K • 1080p • 720p"),
+        links: [
+          { label: "480p BluRay [Hindi-Eng]", size: "480 MB", url: "https://example.com/avengers-endgame-480p" },
+          { label: "720p HEVC 10Bit [Hindi-Eng]", size: "1.4 GB", url: "https://example.com/avengers-endgame-720p" },
+          { label: "1080p IMAX 60FPS [Hindi-Eng]", size: "3.1 GB", url: "https://example.com/avengers-endgame-1080p" },
+          { label: "2160p 4K UHD HDR10 [Dual Audio]", size: "9.2 GB", url: "https://example.com/avengers-endgame-4k" }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Pushpa 2: The Rule",
+        fullTitle: "Pushpa 2: The Rule (2024) Hindi Dubbed WEB-DL 480p [520MB] | 720p [1.5GB] | 1080p [3.4GB] | 4K [8.8GB]",
+        category: "South",
+        language: "Hindi Dubbed",
+        year: 2024,
+        rating: "8.2",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Allu Arjun, Rashmika Mandanna, Fahadh Faasil",
+        story: "Pushpa Raj's smuggling syndicate expands across international borders as ruthless police officer Bhanwar Singh Shekhawat vows to bring down his empire.",
+        poster: makePoster("PUSHPA 2: THE RULE", "ORG HINDI DUBBED • WEB-DL", "#7c2d12", "#f59e0b", "4K UHD • 1080p • 720p • 480p"),
+        links: [
+          { label: "480p WEB-DL [Hindi]", size: "520 MB", url: "https://example.com/pushpa2-480p" },
+          { label: "720p WEB-DL [Hindi]", size: "1.5 GB", url: "https://example.com/pushpa2-720p" },
+          { label: "1080p Full HD [Hindi 5.1]", size: "3.4 GB", url: "https://example.com/pushpa2-1080p" },
+          { label: "2160p 4K SDR [Hindi]", size: "8.8 GB", url: "https://example.com/pushpa2-4k" }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Doctor Strange: Multiverse",
+        fullTitle: "Doctor Strange in the Multiverse of Madness (2022) Dual Audio [Hindi-English] BluRay 480p | 720p | 1080p | 4K",
+        category: "Marvel",
+        language: "Dual Audio",
+        year: 2022,
+        rating: "7.5",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Benedict Cumberbatch, Elizabeth Olsen, Wong",
+        story: "Doctor Strange teams up with a mysterious teenage girl who can travel across multiverses, to battle multiple threats including other-universe versions of himself.",
+        poster: makePoster("DOCTOR STRANGE 2", "MULTIVERSE OF MADNESS", "#4c0519", "#e11d48", "DUAL AUDIO • IMAX 4K"),
+        links: [
+          { label: "480p BluRay [Hindi-Eng]", size: "410 MB", url: "https://example.com/ds2-480p" },
+          { label: "720p BluRay [Hindi-Eng]", size: "1.1 GB", url: "https://example.com/ds2-720p" },
+          { label: "1080p IMAX [Hindi-Eng]", size: "2.6 GB", url: "https://example.com/ds2-1080p" }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "Kalki 2898 AD",
+        fullTitle: "Kalki 2898 AD (2024) Hindi Dubbed WEB-DL 480p [550MB] | 720p [1.6GB] | 1080p [3.6GB] | 4K [9.5GB]",
+        category: "South",
+        language: "Hindi Dubbed",
+        year: 2024,
+        rating: "8.0",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Prabhas, Amitabh Bachchan, Kamal Haasan, Deepika Padukone",
+        story: "Set in a post-apocalyptic world in the year 2898 AD, a modern-day avatar of Vishnu descends to Earth to protect the world from evil forces.",
+        poster: makePoster("KALKI 2898 AD", "HINDI DUBBED • DOLBY 5.1", "#1e1b4b", "#eab308", "4K UHD • 1080p • 720p"),
+        links: [
+          { label: "480p WEB-DL [Hindi]", size: "550 MB", url: "https://example.com/kalki-480p" },
+          { label: "720p WEB-DL [Hindi]", size: "1.6 GB", url: "https://example.com/kalki-720p" },
+          { label: "1080p Full HD [Hindi]", size: "3.6 GB", url: "https://example.com/kalki-1080p" },
+          { label: "2160p 4K UHD [Hindi]", size: "9.5 GB", url: "https://example.com/kalki-4k" }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Pathaan",
+        fullTitle: "Pathaan (2023) Hindi Full Movie WEB-DL 480p [450MB] | 720p [1.3GB] | 1080p [2.9GB] | 4K [7.5GB]",
+        category: "Bollywood",
+        language: "Hindi",
+        year: 2023,
+        rating: "7.3",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Shah Rukh Khan, Deepika Padukone, John Abraham",
+        story: "An exiled RAW agent partners with a Pakistani ISI agent to stop a rogue mercenary leader from unleashing a deadly synthetic virus on India.",
+        poster: makePoster("PATHAAN", "YRF SPY UNIVERSE • HINDI", "#064e3b", "#10b981", "WEB-DL 4K • 1080p • 720p"),
+        links: [
+          { label: "480p WEB-DL [Hindi]", size: "450 MB", url: "https://example.com/pathaan-480p" },
+          { label: "720p WEB-DL [Hindi]", size: "1.3 GB", url: "https://example.com/pathaan-720p" },
+          { label: "1080p Full HD [Hindi]", size: "2.9 GB", url: "https://example.com/pathaan-1080p" }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Avatar: The Way of Water",
+        fullTitle: "Avatar: The Way of Water (2022) Dual Audio [Hindi-English] BluRay 480p | 720p | 1080p | 4K UHD",
+        category: "Hollywood",
+        language: "Dual Audio",
+        year: 2022,
+        rating: "7.8",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: true,
+        cast: "Sam Worthington, Zoe Saldana, Sigourney Weaver",
+        story: "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat returns, Jake must work with Neytiri to protect their home.",
+        poster: makePoster("AVATAR 2", "THE WAY OF WATER • 3D/4K", "#0c4a6e", "#06b6d4", "DUAL AUDIO [HINDI - ENG]"),
+        links: [
+          { label: "480p BluRay [Hindi-Eng]", size: "590 MB", url: "https://example.com/avatar2-480p" },
+          { label: "720p BluRay [Hindi-Eng]", size: "1.7 GB", url: "https://example.com/avatar2-720p" },
+          { label: "1080p 60FPS [Hindi-Eng]", size: "3.9 GB", url: "https://example.com/avatar2-1080p" },
+          { label: "2160p 4K HDR [Dual Audio]", size: "10.4 GB", url: "https://example.com/avatar2-4k" }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Mirzapur Season 3",
+        fullTitle: "Mirzapur (Season 3) Complete Hindi Web Series WEB-DL 480p | 720p | 1080p [All 10 Episodes Zip]",
+        category: "Web Series",
+        language: "Hindi",
+        year: 2024,
+        rating: "8.4",
+        qualities: ["480p", "720p", "1080p"],
+        trending: false,
+        cast: "Pankaj Tripathi, Ali Fazal, Shweta Tripathi, Vijay Varma",
+        story: "The battle for the throne of Mirzapur intensifies as Guddu Pandit tries to cement his rule while Kaleen Bhaiya plots his fiery return.",
+        poster: makePoster("MIRZAPUR S03", "ALL 10 EPISODES COMPLETE", "#450a0a", "#f97316", "AMAZON WEB-DL 1080p • 720p"),
+        links: [
+          { label: "480p Complete Season Pack", size: "1.4 GB", url: "https://example.com/mirzapur-s3-480p" },
+          { label: "720p Complete Season Pack", size: "3.8 GB", url: "https://example.com/mirzapur-s3-720p" },
+          { label: "1080p Full HD Season Pack", size: "8.2 GB", url: "https://example.com/mirzapur-s3-1080p" }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "Iron Man 3",
+        fullTitle: "Iron Man 3 (2013) Dual Audio [Hindi-English] BluRay 480p [390MB] | 720p [1.1GB] | 1080p [2.5GB]",
+        category: "Marvel",
+        language: "Dual Audio",
+        year: 2013,
+        rating: "7.4",
+        qualities: ["480p", "720p", "1080p"],
+        trending: false,
+        cast: "Robert Downey Jr., Gwyneth Paltrow, Don Cheadle, Ben Kingsley",
+        story: "When Tony Stark's world is torn apart by a formidable terrorist called the Mandarin, he starts an odyssey of rebuilding and retribution.",
+        poster: makePoster("IRON MAN 3", "TONY STARK • DUAL AUDIO", "#7f1d1d", "#f59e0b", "BLURAY 1080p • 720p • 480p"),
+        links: [
+          { label: "480p BluRay [Hindi-Eng]", size: "390 MB", url: "https://example.com/im3-480p" },
+          { label: "720p BluRay [Hindi-Eng]", size: "1.1 GB", url: "https://example.com/im3-720p" },
+          { label: "1080p BluRay [Hindi-Eng]", size: "2.5 GB", url: "https://example.com/im3-1080p" }
+        ]
+      },
+      {
+        id: 9,
+        shortTitle: "KGF Chapter 2",
+        fullTitle: "K.G.F: Chapter 2 (2022) Hindi Dubbed BluRay 480p [490MB] | 720p [1.4GB] | 1080p [3.2GB] | 4K [8.4GB]",
+        category: "South",
+        language: "Hindi Dubbed",
+        year: 2022,
+        rating: "8.3",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: false,
+        cast: "Yash, Sanjay Dutt, Raveena Tandon, Srinidhi Shetty",
+        story: "In the blood-soaked Kolar Gold Fields, Rocky's name strikes fear into his foes while the government sees him as a threat to law and order.",
+        poster: makePoster("K.G.F CHAPTER 2", "ROCKY BHAI • HINDI DUBBED", "#27272a", "#eab308", "4K UHD • 1080p • 720p"),
+        links: [
+          { label: "480p BluRay [Hindi]", size: "490 MB", url: "https://example.com/kgf2-480p" },
+          { label: "720p BluRay [Hindi]", size: "1.4 GB", url: "https://example.com/kgf2-720p" },
+          { label: "1080p Full HD [Hindi]", size: "3.2 GB", url: "https://example.com/kgf2-1080p" }
+        ]
+      },
+      {
+        id: 10,
+        shortTitle: "The Dark Knight",
+        fullTitle: "The Dark Knight (2008) Dual Audio [Hindi-English] IMAX BluRay 480p | 720p | 1080p | 4K UHD",
+        category: "Hollywood",
+        language: "Dual Audio",
+        year: 2008,
+        rating: "9.0",
+        qualities: ["480p", "720p", "1080p", "4K"],
+        trending: false,
+        cast: "Christian Bale, Heath Ledger, Aaron Eckhart, Gary Oldman",
+        story: "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological tests of his ability to fight injustice.",
+        poster: makePoster("THE DARK KNIGHT", "IMAX EDITION • DUAL AUDIO", "#0f172a", "#3b82f6", "IMDb 9.0 • 4K UHD • 1080p"),
+        links: [
+          { label: "480p BluRay [Hindi-Eng]", size: "440 MB", url: "https://example.com/tdk-480p" },
+          { label: "720p BluRay [Hindi-Eng]", size: "1.2 GB", url: "https://example.com/tdk-720p" },
+          { label: "1080p IMAX [Hindi-Eng]", size: "2.8 GB", url: "https://example.com/tdk-1080p" },
+          { label: "2160p 4K UHD [Dual Audio]", size: "8.9 GB", url: "https://example.com/tdk-4k" }
+        ]
+      }
+    ];
+
+    let currentCategory = "All";
+    let countdownInterval = null;
+
+    // Render Trending Strip
+    function renderTrending() {
+      const strip = document.getElementById("trendingStrip");
+      const trendingItems = MOVIES.filter(m => m.trending).slice(0, 8);
+      strip.innerHTML = trendingItems.map(m => `
+        <div class="mini-card" onclick="openMovieDetail(${m.id})">
+          <span class="mini-badge">HOT</span>
+          <img src="${m.poster}" alt="${m.shortTitle}" loading="lazy" />
+          <div class="mini-title">${m.shortTitle} (${m.year})</div>
+        </div>
+      `).join("");
+    }
+
+    // Category Click Handler
+    function selectCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("gridHeading").textContent =
+        cat === "All" ? "Latest Uploaded Movies & Web Series" : `${cat} Movies & Downloads`;
+      applyFilters();
+    }
+
+    // Reset All Filters
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("qualityFilter").value = "All";
+      document.getElementById("langFilter").value = "All";
+      document.getElementById("sortFilter").value = "latest";
+      const allBtn = document.querySelector('.cat-btn[data-cat="All"]');
+      selectCategory("All", allBtn);
+    }
+
+    // Apply Search, Category, Quality, Language, and Sorting
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const quality = document.getElementById("qualityFilter").value;
+      const lang = document.getElementById("langFilter").value;
+      const sortBy = document.getElementById("sortFilter").value;
+
+      let filtered = MOVIES.filter(m => {
+        const matchCat =
+          currentCategory === "All" ||
+          (currentCategory === "4K" ? m.qualities.includes("4K") : m.category === currentCategory);
+        const matchQuery =
+          !query ||
+          m.fullTitle.toLowerCase().includes(query) ||
+          m.shortTitle.toLowerCase().includes(query) ||
+          m.cast.toLowerCase().includes(query) ||
+          m.category.toLowerCase().includes(query);
+        const matchQuality = quality === "All" || m.qualities.includes(quality);
+        const matchLang = lang === "All" || m.language === lang;
+
+        return matchCat && matchQuery && matchQuality && matchLang;
+      });
+
+      if (sortBy === "rating") {
+        filtered.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+      } else if (sortBy === "year") {
+        filtered.sort((a, b) => b.year - a.year);
+      } else {
+        filtered.sort((a, b) => b.id - a.id);
+      }
+
+      renderGrid(filtered);
+    }
+
+    // Render Main Movie Cards
+    function renderGrid(list) {
+      const grid = document.getElementById("movieGrid");
+      const countEl = document.getElementById("resultCount");
+      countEl.textContent = `Showing ${list.length} Title${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px 16px; background: var(--bg-card); border-radius: 10px; border: 1px solid var(--border-color);">
+            <h3 style="color: var(--accent-gold); margin-bottom: 8px;">No Movies Found!</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 14px;">Try a different keyword or request this movie so we can upload it.</p>
+            <button class="btn-pill" onclick="openModal('requestModal')">📩 Request This Movie</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => `
+        <article class="movie-card" onclick="openMovieDetail(${m.id})">
+          <div class="poster-wrap">
+            <span class="badge-top-left">${m.language}</span>
+            <span class="badge-imdb">★ ${m.rating}</span>
+            <img src="${m.poster}" alt="${m.shortTitle}" loading="lazy" />
+            <div class="badge-quality-bar">
+              ${m.qualities.map(q => `<span class="q-tag ${q === '4K' ? 'uhd' : ''}">${q}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${m.fullTitle}</h2>
+            <div class="card-meta">
+              <span>📁 ${m.category}</span>
+              <span>📅 ${m.year}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Open Detailed Download Modal
+    function openMovieDetail(id) {
+      const m = MOVIES.find(item => item.id === id);
+      if (!m) return;
+
+      clearInterval(countdownInterval);
+      document.getElementById("mHeaderTitle").textContent = `${m.shortTitle} (${m.year}) - Download`;
+
+      const body = document.getElementById("movieModalBody");
+      body.innerHTML = `
+        <div class="detail-top">
+          <img src="${m.poster}" alt="${m.shortTitle}" class="detail-poster" />
+          <div class="detail-info">
+            <div class="detail-title">${m.fullTitle}</div>
+            <ul class="spec-list">
+              <li><strong>IMDb Rating:</strong> ⭐ ${m.rating} / 10</li>
+              <li><strong>Category:</strong> ${m.category}</li>
+              <li><strong>Language:</strong> ${m.language}</li>
+              <li><strong>Quality:</strong> ${m.qualities.join(" | ")}</li>
+              <li><strong>Star Cast:</strong> ${m.cast}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="storyline">
+          <strong>Storyline:</strong> ${m.story}
+        </div>
+
+        <div class="dl-section-title">⬇️ FAST DIRECT DOWNLOAD LINKS (G-DRIVE / HUBCLOUD) ⬇️</div>
+
+        <div class="dl-grid">
+          ${m.links.map((lk, idx) => `
+            <div class="dl-row">
+              <div>
+                <span class="dl-label">${lk.label}</span>
+                <span class="dl-size">[${lk.size}]</span>
+              </div>
+              <div class="dl-btns">
+                <button class="btn-dl btn-hubcloud" onclick="startDownloadTimer('${lk.url}', 'HubCloud Fast Server', '${lk.label}')">⚡ HubCloud</button>
+                <button class="btn-dl btn-gdrive" onclick="startDownloadTimer('${lk.url}', 'G-Drive Direct', '${lk.label}')">📁 G-Drive</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="timer-box" id="timerBox">
+          <div id="timerStatus" style="font-weight: 700; font-size: 14px; color: var(--accent-gold);"></div>
+        </div>
+      `;
+
+      openModal("movieModal");
+    }
+
+    // 5-Second HDHub4u Style Link Generator Timer
+    function startDownloadTimer(url, serverName, qualityLabel) {
+      clearInterval(countdownInterval);
+      const box = document.getElementById("timerBox");
+      const status = document.getElementById("timerStatus");
+      box.classList.add("active");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      let sec = 5;
+      status.innerHTML = `⏳ Generating <strong>${serverName}</strong> link for <em>${qualityLabel}</em>... Please wait <strong>${sec}s</strong>`;
+
+      countdownInterval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          status.innerHTML = `⏳ Generating <strong>${serverName}</strong> link for <em>${qualityLabel}</em>... Please wait <strong>${sec}s</strong>`;
+        } else {
+          clearInterval(countdownInterval);
+          status.innerHTML = `
+            ✅ Link Ready! <br/><br/>
+            <a href="${url}" target="_blank" rel="noopener" style="display:inline-block; background:#10b981; color:#000; font-weight:800; padding:9px 18px; border-radius:6px; text-decoration:none;">
+              ⬇️ Click Here to Start Download (${qualityLabel})
+            </a>
+          `;
+        }
+      }, 1000);
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+      if (id === "requestModal") renderRequestHistory();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+      if (id === "movieModal") clearInterval(countdownInterval);
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Movie Request Handler (Saved in LocalStorage)
+    function submitRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById("reqName").value.trim();
+      const lang = document.getElementById("reqLang").value.trim() || "Any Quality";
+      if (!name) return;
+
+      const saved = JSON.parse(localStorage.getItem("hdhub_requests") || "[]");
+      saved.unshift({ name, lang, time: new Date().toLocaleDateString() });
+      localStorage.setItem("hdhub_requests", JSON.stringify(saved.slice(0, 10)));
+
+      document.getElementById("reqName").value = "";
+      document.getElementById("reqLang").value = "";
+      renderRequestHistory();
+      alert("Request submitted! It will be added soon.");
+    }
+
+    function renderRequestHistory() {
+      const box = document.getElementById("reqHistory");
+      const saved = JSON.parse(localStorage.getItem("hdhub_requests") || "[]");
+      if (saved.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = "<strong>Recent Requests:</strong><br/>" +
+        saved.map(r => `• ${r.name} (${r.lang}) — <em>${r.time}</em>`).join("<br/>");
+    }
+
+    // Add New Movie Live from Browser
+    function addNewMovie(e) {
+      e.preventDefault();
+      const shortTitle = document.getElementById("admShortTitle").value.trim();
+      const fullTitle = document.getElementById("admFullTitle").value.trim();
+      const category = document.getElementById("admCat").value;
+      const language = document.getElementById("admLang").value;
+      const posterInput = document.getElementById("admPoster").value.trim();
+      const link1080 = document.getElementById("admLink1080").value.trim() || "https://example.com/movie-1080p";
+
+      const newEntry = {
+        id: MOVIES.length + 1,
+        shortTitle,
+        fullTitle,
+        category,
+        language,
+        year: 2026,
+        rating: "8.5",
+        qualities: ["480p", "720p", "1080p"],
+        trending: true,
+        cast: "Updated Cast Details",
+        story: `${shortTitle} available now in high-speed direct download formats.`,
+        poster: posterInput || makePoster(shortTitle.toUpperCase(), language.toUpperCase(), "#1e293b", "#f59e0b", "1080p • 720p • 480p"),
+        links: [
+          { label: `720p HD [${language}]`, size: "1.2 GB", url: link1080 },
+          { label: `1080p Full HD [${language}]`, size: "2.8 GB", url: link1080 }
+        ]
+      };
+
+      MOVIES.unshift(newEntry);
+      renderTrending();
+      applyFilters();
+      closeModal("adminModal");
+      e.target.reset();
+    }
+
+    // Initialize Page
+    renderTrending();
+    applyFilters();
+  </script>
+</body>
+</html>
